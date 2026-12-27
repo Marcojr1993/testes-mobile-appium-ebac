@@ -1,0 +1,6 @@
+node_modules/
+app/
+chromedriver-mobile/
+allure-results/
+allure-report/
+*.log
