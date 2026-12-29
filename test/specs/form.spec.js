@@ -1,17 +1,27 @@
 const formPage = require('../pageobjects/form.page');
 
 describe('Formulario no app WDIO', () => {
-    it('deve preencher o campo de texto e validar o resultado', async () => {
+    beforeEach(async () => {
         await formPage.abrirForms();
+    });
+
+    it('deve preencher o campo de texto e validar o resultado', async () => {
         await formPage.preencherTexto('Marco');
 
         await expect(formPage.resultadoTexto).toHaveText('Marco');
     });
 
     it('deve clicar no switch e validar a mudanca', async () => {
+        // O switch comeca ligado (ON). Depois do clique tem que estar OFF,
+        // senao o teste passaria mesmo sem o switch mudar.
+        await expect(formPage.textoSwitch).toHaveText(
+            expect.stringContaining('ON')
+        );
+
         await formPage.botaoSwitch.click();
 
-        // Conferir o texto no Inspector se mudar na versao do app.
-        await expect(formPage.textoSwitch).toBeDisplayed();
+        await expect(formPage.textoSwitch).toHaveText(
+            expect.stringContaining('OFF')
+        );
     });
 });
